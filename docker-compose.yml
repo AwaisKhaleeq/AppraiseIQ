@@ -27,6 +27,9 @@ services:
     container_name: grafana
     ports:
       - "3000:3000"
+    volumes:
+      - ./monitoring/datasources:/etc/grafana/provisioning/datasources
+      - ./monitoring/dashboards:/etc/grafana/provisioning/dashboards
     restart: always
 
   # 4. cAdvisor (Monitors Container CPU/RAM)
