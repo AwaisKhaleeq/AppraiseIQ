@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # 1. Set variables (passed from GitHub Actions)
-USERNAME=$1
-DOCKER_IMAGE="${USERNAME}/mlops-house-price:latest"
+export DOCKERHUB_USERNAME=$1
+DOCKER_IMAGE="${DOCKERHUB_USERNAME}/mlops-house-price:latest"
 
 echo "🚀 Starting Deployment..."
 
@@ -24,9 +24,9 @@ fi
 echo "🏗️ Starting new container..."
 if command -v docker-compose &> /dev/null
 then
-    DOCKERHUB_USERNAME=$USERNAME docker-compose up -d
+    docker-compose up -d
 else
-    DOCKERHUB_USERNAME=$USERNAME docker compose up -d
+    docker compose up -d
 fi
 
 # 5. Clean up

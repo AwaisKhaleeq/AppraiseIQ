@@ -74,12 +74,14 @@ jobs:
 
       - name: Execute Deployment Script on EC2
         uses: appleboy/ssh-action@master
+        env:
+          DH_USER: ${{ secrets.DOCKERHUB_USERNAME }}
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
-          envs: DOCKERHUB_USERNAME=${{ secrets.DOCKERHUB_USERNAME }}
+          envs: DH_USER
           script: |
             cd /home/ubuntu/app
             chmod +x deploy.sh
-            ./deploy.sh ${{ secrets.DOCKERHUB_USERNAME }}
+            ./deploy.sh $DH_USER
