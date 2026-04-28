@@ -16,11 +16,16 @@ import os
 import yaml
 import numpy as np
 
+from prometheus_fastapi_instrumentator import Instrumentator
+
 app = FastAPI(
     title="House Price Prediction API",
     description="Predicts King County house prices using a trained RandomForest model.",
     version="1.0.0",
 )
+
+# Initialize Prometheus Instrumentator
+Instrumentator().instrument(app).expose(app)
 
 # ── Load config and model at startup ─────────────────────────────────────────
 CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "config", "config.yaml")

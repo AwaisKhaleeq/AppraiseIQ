@@ -69,7 +69,7 @@ jobs:
           host: ${{ secrets.EC2_HOST }}
           username: ubuntu
           key: ${{ secrets.EC2_SSH_KEY }}
-          source: "docker-compose.yml,deploy.sh"
+          source: "docker-compose.yml,deploy.sh,monitoring/"
           target: "/home/ubuntu/app"
 
       - name: Execute Deployment Script on EC2
