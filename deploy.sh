@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# 1. Set variables (passed from GitHub Actions)
-export DOCKERHUB_USERNAME=$1
+# 1. Set variables
+export DOCKERHUB_USERNAME="awaiskhaleq02"
 DOCKER_IMAGE="${DOCKERHUB_USERNAME}/mlops-house-price:latest"
 
 echo "🚀 Starting Deployment..."

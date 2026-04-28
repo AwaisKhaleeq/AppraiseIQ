@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   ml-api:
-    image: ${DOCKERHUB_USERNAME}/mlops-house-price:latest
+    image: awaiskhaleq02/mlops-house-price:latest
     container_name: ml-api-service
     ports:
       - "8000:8000"
