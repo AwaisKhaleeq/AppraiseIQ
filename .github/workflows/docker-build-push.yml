@@ -82,4 +82,4 @@ jobs:
           script: |
             cd /home/ubuntu/app
             chmod +x deploy.sh
-            ./deploy.sh
+            ./deploy.sh ${{ secrets.DOCKERHUB_USERNAME }}

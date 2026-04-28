@@ -1,26 +1,36 @@
 #!/bin/bash
 
-# 1. Set variables
-DOCKER_IMAGE="${DOCKERHUB_USERNAME}/mlops-house-price:latest"
+# 1. Set variables (passed from GitHub Actions)
+USERNAME=$1
+DOCKER_IMAGE="${USERNAME}/mlops-house-price:latest"
 
 echo "🚀 Starting Deployment..."
 
-# 2. Pull the latest image from Docker Hub
+# 2. Pull the latest image
 echo "📥 Pulling latest image: $DOCKER_IMAGE"
 docker pull $DOCKER_IMAGE
 
-# 3. Stop and remove existing containers defined in docker-compose.yml
-# This ensures we don't have port conflicts and the new version starts clean
+# 3. Stop and remove existing containers
 echo "🛑 Stopping old containers..."
-docker-compose down
+# We use 'docker-compose' with a fallback to 'docker compose'
+if command -v docker-compose &> /dev/null
+then
+    docker-compose down
+else
+    docker compose down
+fi
 
-# 4. Start the new container in detached mode
+# 4. Start the new container
 echo "🏗️ Starting new container..."
-docker-compose up -d
+if command -v docker-compose &> /dev/null
+then
+    DOCKERHUB_USERNAME=$USERNAME docker-compose up -d
+else
+    DOCKERHUB_USERNAME=$USERNAME docker compose up -d
+fi
 
-# 5. Clean up unused images to save disk space on EC2
-echo "🧹 Cleaning up old images..."
+# 5. Clean up
+echo "扫 Cleaning up old images..."
 docker image prune -f
 
 echo "✅ Deployment Successful!"
-docker ps | grep ml-api-service
