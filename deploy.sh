@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # 1. Set variables
-export DOCKERHUB_USERNAME="awaiskhaleq02"
+export DOCKERHUB_USERNAME="awaiskhaleeq02"
 DOCKER_IMAGE="${DOCKERHUB_USERNAME}/mlops-house-price:latest"
 
 echo "🚀 Starting Deployment..."
