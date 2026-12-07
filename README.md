@@ -1,8 +1,39 @@
-# 🏠 House Price Prediction — End-to-End MLOps Pipeline
+<div align="center">
 
-A production-style MLOps system that **trains, versions, ships, serves and monitors** a house-price model for King County, WA (Seattle area). Every push to `main` builds a Docker image, publishes it to Docker Hub, and redeploys it to AWS EC2, where it runs next to a Prometheus + Grafana monitoring stack.
+# 🏠 AppraiseIQ
 
-The model itself is deliberately simple. The point of the project is the **lifecycle around the model**: reproducible training, experiment tracking, automated retraining, CI/CD, containerised serving and live observability.
+### Real-time property valuations with a self-retraining, self-monitoring AI pipeline
+
+**~14 ms per estimate · R² 0.84 · one-command deployment**
+
+`FastAPI` · `scikit-learn` · `MLflow` · `Airflow` · `Docker` · `GitHub Actions` · `AWS EC2` · `Prometheus` · `Grafana`
+
+</div>
+
+---
+
+**AppraiseIQ** is an automated valuation model (AVM) delivered as a production-ready service. Send it a property's features and it returns an estimated market price in milliseconds. You can call it from a listing portal, a mortgage pre-qualification flow, a CRM or an investment dashboard.
+
+The model is only part of the product. Around it, AppraiseIQ handles the whole **machine-learning lifecycle**:
+
+- **Retraining:** Apache Airflow retrains the model every week.
+- **Versioning:** every training run is tracked and registered in MLflow.
+- **Delivery:** GitHub Actions builds a Docker image, publishes it to Docker Hub and deploys it to AWS EC2 on every push, with no manual steps.
+- **Monitoring:** Prometheus and Grafana track request traffic and response time in real time.
+
+The reference deployment is trained on 21,613 home sales from King County, WA (Seattle area). Nothing in the pipeline is specific to that region: point it at another market's sales data and it retrains for that market.
+
+---
+
+## 🎯 Who it's for
+
+| Customer | How they use AppraiseIQ |
+|---|---|
+| **Real-estate portals and brokers** | Show an instant "estimated value" on every listing, and flag listings priced far above or below the estimate |
+| **Mortgage lenders and banks** | Pre-qualify borrowers in seconds and screen collateral before ordering a full appraisal |
+| **Property investors and funds** | Revalue whole portfolios in one batch call (about 75K properties per second) |
+| **Insurers** | Estimate rebuild and replacement values when quoting |
+| **PropTech startups** | Add a valuation engine through a REST API without building an ML team |
 
 ---
 
@@ -25,7 +56,7 @@ The model itself is deliberately simple. The point of the project is the **lifec
 
 ---
 
-## 💡 Why this project matters
+## 💡 Why AppraiseIQ matters
 
 **Business value**
 
@@ -134,7 +165,7 @@ The live p50/p95 latency on EC2 shows up in the Grafana panel **"⏱️ Predicti
 ## 📁 Repository layout
 
 ```
-.
+AppraiseIQ/
 ├── .github/workflows/docker-build-push.yml   # CI/CD: build → push → deploy to EC2
 ├── docker-compose.yml                         # ml-api + Prometheus + Grafana
 ├── deploy.sh                                  # run on EC2: pull, restart, prune
@@ -165,6 +196,8 @@ The live p50/p95 latency on EC2 shows up in the Grafana panel **"⏱️ Predicti
 ### 1. Run the full stack locally (API + monitoring)
 
 ```bash
+git clone https://github.com/AwaisKhaleeq/AppraiseIQ.git
+cd AppraiseIQ
 docker compose up -d
 ```
 
@@ -251,3 +284,7 @@ Pydantic validates the request schema, so a malformed request gets a `422` befor
 ## 🧰 Tech stack
 
 `Python 3.11` · `scikit-learn` · `pandas` · `NumPy` · `FastAPI` · `Uvicorn` · `Pydantic` · `MLflow` · `Apache Airflow` · `Docker` · `Docker Compose` · `GitHub Actions` · `Docker Hub` · `AWS EC2` · `Prometheus` · `Grafana`
+
+---
+
+<div align="center"><sub><b>AppraiseIQ</b>: instant, accurate, always up-to-date property valuations.</sub></div>
